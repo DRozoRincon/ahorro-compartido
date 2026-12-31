@@ -1,0 +1,756 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard de ahorro compartido</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="256b9bfbc9735661===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#00543B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D6E4F',
+        'light-on-primary-container': '#99EDC6',
+        'light-primary-soft': '#E8F4EB',
+        'light-on-primary-soft': '#003826',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD8A42',
+        'light-on-secondary-container': '#682C00',
+        'light-secondary-soft': '#FFEDE5',
+        'light-on-secondary-soft': '#331200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF9',
+        'light-on-background': '#191C1C',
+        'light-surface': '#F8FAF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F3',
+        'light-surface-container': '#ECEEED',
+        'light-surface-container-high': '#E6E9E8',
+        'light-on-surface': '#191C1C',
+        'light-on-surface-variant': '#3F4943',
+        'light-outline': '#6F7A73',
+        'light-outline-variant': '#BEC9C1',
+        'dark-primary': '#83D7B1',
+        'dark-on-primary': '#003826',
+        'dark-primary-container': '#0D6E4F',
+        'dark-on-primary-container': '#99EDC6',
+        'dark-primary-soft': '#003826',
+        'dark-on-primary-soft': '#9FF4CC',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-secondary-soft': '#532200',
+        'dark-on-secondary-soft': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111414',
+        'dark-on-background': '#E1E3E2',
+        'dark-surface': '#111414',
+        'dark-surface-container-lowest': '#0B0F0F',
+        'dark-surface-container-low': '#191C1C',
+        'dark-surface-container': '#1D2020',
+        'dark-surface-container-high': '#272B2A',
+        'dark-on-surface': '#E1E3E2',
+        'dark-on-surface-variant': '#BEC9C1',
+        'dark-outline': '#88938C',
+        'dark-outline-variant': '#3F4943',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'progress-fill': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'progress-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'progress-fill': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    dialog::backdrop {
+      background: rgba(25, 28, 28, 0.45);
+    }
+    .progress-bar-fill {
+      transform-origin: left center;
+      transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes valuePulse {
+      0% { opacity: 0.55; transform: translateY(2px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .value-updated {
+      animation: valuePulse 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .progress-bar-fill { transition: none; }
+      .value-updated { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen w-full flex flex-col items-center px-page-margin py-gutter-lg sm:py-gutter-xl">
+    <main class="w-full max-w-[720px] flex flex-col gap-section">
+
+      <!-- Encabezado mínimo con acciones principales -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+            Ahorro compartido
+          </h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Sofía y Mateo · Cuota inicial apartamento
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-tertiary -->
+          <button id="btn-open-goal" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded px-gutter-sm py-2.5 text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Configurar meta</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="btn-open-add" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded bg-light-primary text-light-on-primary px-gutter-md py-2.5 transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Agregar ahorro</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 1. Resumen general -->
+      <section aria-labelledby="resumen-heading">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+            <h2 id="resumen-heading" class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+              Total ahorrado entre los dos
+            </h2>
+            <span id="goal-status-badge" class="inline-flex items-center rounded-full bg-light-primary-soft text-light-on-primary-soft px-2.5 py-0.5 font-body text-label-sm tabular-nums" data-design-text-token="label-sm">
+              63,6% completado
+            </span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <p id="total-saved-amount" class="font-headline text-display-lg-mobile sm:text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">
+              $ 11.450.000
+            </p>
+
+            <!-- Barra de progreso animada (tope visual 100%) -->
+            <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" id="goal-progressbar">
+              <div id="goal-progress-fill" class="w-full h-full rounded-full bg-light-primary progress-bar-fill" style="transform: scaleX(0.6361);"></div>
+            </div>
+          </div>
+
+          <footer class="grid grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-light-surface-container">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Meta financiera</span>
+              <span id="goal-target-amount" class="font-headline text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">$ 18.000.000</span>
+            </div>
+            <div class="flex flex-col gap-0.5 text-right">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Falta para la meta</span>
+              <span id="goal-remaining-amount" class="font-headline text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">$ 6.550.000</span>
+            </div>
+          </footer>
+        </article>
+      </section>
+
+      <!-- 2. Comparación entre participantes -->
+      <section aria-labelledby="participantes-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="participantes-heading" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">
+          Participación individual
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 items-stretch gap-gutter-md">
+          <!-- Tarjeta Participante 1: Sofía (Primary / Esmeralda) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+                <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Sofía</h3>
+              </div>
+              <span id="p1-percent" class="inline-flex items-center rounded-full bg-light-primary-soft text-light-on-primary-soft px-2.5 py-0.5 font-body text-label-sm tabular-nums" data-design-text-token="label-sm">
+                54,1%
+              </span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <p id="p1-total" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">
+                $ 6.200.000
+              </p>
+              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                <div id="p1-bar" class="w-full h-full rounded-full bg-light-primary progress-bar-fill" style="transform: scaleX(0.5415);"></div>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Aporte sobre el ahorro total
+              </p>
+            </div>
+          </article>
+
+          <!-- Tarjeta Participante 2: Mateo (Secondary / Ámbar) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+                <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Mateo</h3>
+              </div>
+              <span id="p2-percent" class="inline-flex items-center rounded-full bg-light-secondary-soft text-light-on-secondary-soft px-2.5 py-0.5 font-body text-label-sm tabular-nums" data-design-text-token="label-sm">
+                45,9%
+              </span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <p id="p2-total" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">
+                $ 5.250.000
+              </p>
+              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                <div id="p2-bar" class="w-full h-full rounded-full bg-light-secondary progress-bar-fill" style="transform: scaleX(0.4585);"></div>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Aporte sobre el ahorro total
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Historial de ahorros -->
+      <section aria-labelledby="historial-heading" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="historial-heading" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">
+            Historial
+          </h2>
+          <span id="history-count" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+            5 registros
+          </span>
+        </div>
+
+        <!-- COMPONENT: table-standard -->
+        <div id="history-table-wrapper" data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                <th scope="col" class="px-gutter-md py-2.5 font-body text-label-sm text-light-on-surface-variant">
+                  <span data-design-text-token="label-sm">Persona</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-2.5 font-body text-label-sm text-light-on-surface-variant">
+                  <span data-design-text-token="label-sm">Descripción</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-2.5 text-right font-body text-label-sm text-light-on-surface-variant">
+                  <span data-design-text-token="label-sm">Monto</span>
+                </th>
+                <th scope="col" class="px-gutter-sm py-2.5 w-10 text-right font-body text-label-sm text-light-on-surface-variant">
+                  <span class="sr-only" data-design-text-token="label-sm">Acción</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody" class="divide-y divide-light-surface-container">
+              <!-- Filas renderizadas dinámicamente -->
+            </tbody>
+          </table>
+
+          <div id="history-empty" hidden class="px-gutter-lg py-gutter-xl text-center">
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Aún no hay ahorros registrados. Usa &#34;Agregar ahorro&#34; para comenzar.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- 3. Modal: Agregar ahorro (3 campos) -->
+  <!-- COMPONENT: modal-standard -->
+  <dialog id="modal-add-saving" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-add-title" aria-describedby="modal-add-desc" class="w-full max-w-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg text-light-on-surface shadow-none m-auto">
+    <form id="form-add-saving" method="dialog" novalidate>
+      <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+        <div>
+          <h2 id="modal-add-title" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">
+            Agregar ahorro
+          </h2>
+          <p id="modal-add-desc" class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">
+            Registra un nuevo aporte a la meta compartida.
+          </p>
+        </div>
+        <button type="button" data-close-modal="modal-add-saving" aria-label="Cerrar diálogo" class="inline-flex items-center justify-center rounded p-1 text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="flex flex-col gap-gutter-md mb-gutter-lg">
+        <!-- Campo 1: Persona -->
+        <label class="w-full flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Persona</span>
+          <select id="input-person" name="person" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <option value="Sofía">Sofía</option>
+            <option value="Mateo">Mateo</option>
+          </select>
+        </label>
+
+        <!-- Campo 2: Descripción -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Descripción</span>
+          <input id="input-description" name="description" type="text" required maxlength="80" placeholder="Ej. Ahorro quincenal" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <!-- Campo 3: Monto -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Monto (COP)</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-3 font-body text-body-md text-light-on-surface-variant">$</span>
+            <input id="input-amount" name="amount" type="number" required min="1" step="1000" inputmode="numeric" placeholder="500000" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-7 pr-3 py-2 font-body text-body-md text-light-on-surface tabular-nums placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+          </div>
+        </label>
+
+        <p id="add-form-error" role="alert" hidden class="font-body text-body-sm text-light-error" data-design-text-token="body-sm">
+          Completa la descripción y un monto válido mayor a cero.
+        </p>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" data-close-modal="modal-add-saving" class="inline-flex items-center justify-center rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-2 hover:bg-light-surface-container-low">
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Cancelar</span>
+        </button>
+        <button type="submit" class="inline-flex items-center justify-center rounded bg-light-primary text-light-on-primary px-gutter-md py-2 hover:bg-light-primary-container">
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Guardar ahorro</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- 5. Modal: Configurar meta (1 campo numérico) -->
+  <dialog id="modal-goal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-goal-title" aria-describedby="modal-goal-desc" class="w-full max-w-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg text-light-on-surface shadow-none m-auto">
+    <form id="form-goal" method="dialog" novalidate>
+      <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+        <div>
+          <h2 id="modal-goal-title" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">
+            Configurar meta
+          </h2>
+          <p id="modal-goal-desc" class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">
+            Define el monto objetivo en pesos colombianos.
+          </p>
+        </div>
+        <button type="button" data-close-modal="modal-goal" aria-label="Cerrar diálogo" class="inline-flex items-center justify-center rounded p-1 text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="flex flex-col gap-gutter-md mb-gutter-lg">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Meta financiera (COP)</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-3 font-body text-body-md text-light-on-surface-variant">$</span>
+            <input id="input-goal-amount" name="goal" type="number" required min="1" step="10000" inputmode="numeric" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-7 pr-3 py-2 font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+          </div>
+        </label>
+
+        <p id="goal-form-error" role="alert" hidden class="font-body text-body-sm text-light-error" data-design-text-token="body-sm">
+          Ingresa una meta válida mayor a cero.
+        </p>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" data-close-modal="modal-goal" class="inline-flex items-center justify-center rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-2 hover:bg-light-surface-container-low">
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Cancelar</span>
+        </button>
+        <button type="submit" class="inline-flex items-center justify-center rounded bg-light-primary text-light-on-primary px-gutter-md py-2 hover:bg-light-primary-container">
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Actualizar meta</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Confirmación previa para eliminar registro -->
+  <!-- COMPONENT: modal-alert -->
+  <dialog id="modal-confirm-delete" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="modal-delete-title" aria-describedby="modal-delete-body" class="w-full max-w-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg text-light-on-surface shadow-none m-auto">
+    <header class="mb-gutter-sm">
+      <h2 id="modal-delete-title" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">
+        ¿Eliminar este ahorro?
+      </h2>
+    </header>
+
+    <div id="modal-delete-body" class="mb-gutter-lg">
+      <p id="delete-confirm-text" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+        Esta acción actualizará los totales y no se puede deshacer.
+      </p>
+    </div>
+
+    <footer class="flex items-center justify-end gap-gutter-sm">
+      <button type="button" data-close-modal="modal-confirm-delete" class="inline-flex items-center justify-center rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-2 hover:bg-light-surface-container-low">
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Cancelar</span>
+      </button>
+      <button id="btn-confirm-delete" type="button" class="inline-flex items-center justify-center rounded bg-light-error text-light-on-error px-gutter-md py-2 hover:opacity-90">
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Eliminar</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'ahorro_compartido_v1';
+
+      var DEFAULT_STATE = {
+        goal: 18000000,
+        entries: [
+          { id: '1', person: 'Sofía', description: 'Prima de mitad de año', amount: 3400000 },
+          { id: '2', person: 'Mateo', description: 'Bono de proyecto', amount: 2850000 },
+          { id: '3', person: 'Sofía', description: 'Ahorro quincenal', amount: 1600000 },
+          { id: '4', person: 'Mateo', description: 'Venta bicicleta de ruta', amount: 2400000 },
+          { id: '5', person: 'Sofía', description: 'Reembolso gastos médicos', amount: 1200000 }
+        ]
+      };
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed.goal === 'number' && Array.isArray(parsed.entries)) {
+              return parsed;
+            }
+          }
+        } catch (e) {
+          // Sandboxed iframe fallback: keep in-memory state
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      function saveState(nextState) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+        } catch (e) {
+          // Ignore storage error in opaque origins
+        }
+      }
+
+      var state = loadState();
+      var pendingDeleteId = null;
+
+      function formatCOP(value) {
+        var rounded = Math.round(Number(value) || 0);
+        return '$ ' + rounded.toLocaleString('es-CO');
+      }
+
+      function formatPercent(value) {
+        return value.toFixed(1).replace('.', ',') + '%';
+      }
+
+      function pulseElement(el) {
+        if (!el) return;
+        el.classList.remove('value-updated');
+        void el.offsetWidth;
+        el.classList.add('value-updated');
+      }
+
+      function render(animateValues) {
+        var total = 0;
+        var sofiaTotal = 0;
+        var mateoTotal = 0;
+
+        for (var i = 0; i < state.entries.length; i++) {
+          var item = state.entries[i];
+          var amt = Number(item.amount) || 0;
+          total += amt;
+          if (item.person === 'Sofía') {
+            sofiaTotal += amt;
+          } else {
+            mateoTotal += amt;
+          }
+        }
+
+        var goal = Math.max(1, Number(state.goal) || 1);
+        var rawProgress = (total / goal) * 100;
+        var visualProgress = Math.min(100, Math.max(0, rawProgress));
+        var remaining = Math.max(0, state.goal - total);
+
+        var sofiaShare = total > 0 ? (sofiaTotal / total) * 100 : 0;
+        var mateoShare = total > 0 ? (mateoTotal / total) * 100 : 0;
+
+        var totalEl = document.getElementById('total-saved-amount');
+        var goalEl = document.getElementById('goal-target-amount');
+        var remainingEl = document.getElementById('goal-remaining-amount');
+        var badgeEl = document.getElementById('goal-status-badge');
+        var progressBar = document.getElementById('goal-progressbar');
+        var progressFill = document.getElementById('goal-progress-fill');
+
+        totalEl.textContent = formatCOP(total);
+        goalEl.textContent = formatCOP(state.goal);
+        remainingEl.textContent = formatCOP(remaining);
+        badgeEl.textContent = total >= state.goal
+          ? '100,0% · ¡Meta alcanzada!'
+          : formatPercent(visualProgress) + ' completado';
+
+        progressBar.setAttribute('aria-valuenow', String(Math.round(visualProgress)));
+        progressFill.style.transform = 'scaleX(' + (visualProgress / 100).toFixed(4) + ')';
+
+        var p1TotalEl = document.getElementById('p1-total');
+        var p1PercentEl = document.getElementById('p1-percent');
+        var p1BarEl = document.getElementById('p1-bar');
+
+        p1TotalEl.textContent = formatCOP(sofiaTotal);
+        p1PercentEl.textContent = formatPercent(sofiaShare);
+        p1BarEl.style.transform = 'scaleX(' + (sofiaShare / 100).toFixed(4) + ')';
+
+        var p2TotalEl = document.getElementById('p2-total');
+        var p2PercentEl = document.getElementById('p2-percent');
+        var p2BarEl = document.getElementById('p2-bar');
+
+        p2TotalEl.textContent = formatCOP(mateoTotal);
+        p2PercentEl.textContent = formatPercent(mateoShare);
+        p2BarEl.style.transform = 'scaleX(' + (mateoShare / 100).toFixed(4) + ')';
+
+        if (animateValues) {
+          pulseElement(totalEl);
+          pulseElement(p1TotalEl);
+          pulseElement(p2TotalEl);
+        }
+
+        // Render history
+        var tbody = document.getElementById('history-tbody');
+        var emptyEl = document.getElementById('history-empty');
+        var countEl = document.getElementById('history-count');
+
+        countEl.textContent = state.entries.length === 1
+          ? '1 registro'
+          : state.entries.length + ' registros';
+
+        tbody.innerHTML = '';
+
+        if (state.entries.length === 0) {
+          emptyEl.hidden = false;
+        } else {
+          emptyEl.hidden = true;
+          for (var j = 0; j < state.entries.length; j++) {
+            var entry = state.entries[j];
+            var tr = document.createElement('tr');
+            tr.className = 'hover:bg-light-surface-container-low transition-colors duration-state-change';
+
+            var isSofia = entry.person === 'Sofía';
+            var badgeClass = isSofia
+              ? 'bg-light-primary-soft text-light-on-primary-soft'
+              : 'bg-light-secondary-soft text-light-on-secondary-soft';
+
+            var tdPerson = document.createElement('td');
+            tdPerson.className = 'px-gutter-md py-3 whitespace-nowrap';
+            var pill = document.createElement('span');
+            pill.className = 'inline-flex items-center rounded-full px-2.5 py-0.5 font-body text-label-sm ' + badgeClass;
+            pill.setAttribute('data-design-text-token', 'label-sm');
+            pill.textContent = entry.person;
+            tdPerson.appendChild(pill);
+
+            var tdDesc = document.createElement('td');
+            tdDesc.className = 'px-gutter-md py-3 font-body text-body-md text-light-on-surface';
+            var descSpan = document.createElement('span');
+            descSpan.setAttribute('data-design-text-token', 'body-md');
+            descSpan.textContent = entry.description;
+            tdDesc.appendChild(descSpan);
+
+            var tdAmt = document.createElement('td');
+            tdAmt.className = 'px-gutter-md py-3 text-right font-headline text-label-lg text-light-on-surface tabular-nums whitespace-nowrap';
+            var amtSpan = document.createElement('span');
+            amtSpan.setAttribute('data-design-text-token', 'label-lg');
+            amtSpan.textContent = formatCOP(entry.amount);
+            tdAmt.appendChild(amtSpan);
+
+            var tdAction = document.createElement('td');
+            tdAction.className = 'px-gutter-sm py-3 text-right';
+            var delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.setAttribute('aria-label', 'Eliminar ahorro de ' + entry.person + ': ' + entry.description);
+            delBtn.className = 'inline-flex items-center justify-center rounded p-1 text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container transition-colors duration-state-change';
+            delBtn.dataset.deleteId = entry.id;
+            delBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>';
+            tdAction.appendChild(delBtn);
+
+            tr.appendChild(tdPerson);
+            tr.appendChild(tdDesc);
+            tr.appendChild(tdAmt);
+            tr.appendChild(tdAction);
+            tbody.appendChild(tr);
+          }
+        }
+      }
+
+      // Modal helpers
+      function openDialog(id) {
+        var dlg = document.getElementById(id);
+        if (dlg && typeof dlg.showModal === 'function') {
+          dlg.showModal();
+        }
+      }
+
+      function closeDialog(id) {
+        var dlg = document.getElementById(id);
+        if (dlg && dlg.open) {
+          dlg.close();
+        }
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closeDialog(btn.getAttribute('data-close-modal'));
+        });
+      });
+
+      // Open Add Saving modal
+      document.getElementById('btn-open-add').addEventListener('click', function () {
+        document.getElementById('form-add-saving').reset();
+        document.getElementById('add-form-error').hidden = true;
+        openDialog('modal-add-saving');
+      });
+
+      // Submit Add Saving
+      document.getElementById('form-add-saving').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var person = document.getElementById('input-person').value;
+        var description = document.getElementById('input-description').value.trim();
+        var amount = Number(document.getElementById('input-amount').value);
+        var errorEl = document.getElementById('add-form-error');
+
+        if (!description || !amount || amount <= 0) {
+          errorEl.hidden = false;
+          return;
+        }
+
+        errorEl.hidden = true;
+        state.entries.unshift({
+          id: String(Date.now()),
+          person: person,
+          description: description,
+          amount: Math.round(amount)
+        });
+
+        saveState(state);
+        render(true);
+        closeDialog('modal-add-saving');
+      });
+
+      // Open Goal modal
+      document.getElementById('btn-open-goal').addEventListener('click', function () {
+        document.getElementById('input-goal-amount').value = String(state.goal);
+        document.getElementById('goal-form-error').hidden = true;
+        openDialog('modal-goal');
+      });
+
+      // Submit Goal
+      document.getElementById('form-goal').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nextGoal = Number(document.getElementById('input-goal-amount').value);
+        var errorEl = document.getElementById('goal-form-error');
+
+        if (!nextGoal || nextGoal <= 0) {
+          errorEl.hidden = false;
+          return;
+        }
+
+        errorEl.hidden = true;
+        state.goal = Math.round(nextGoal);
+        saveState(state);
+        render(true);
+        closeDialog('modal-goal');
+      });
+
+      // Delete confirmation flow
+      document.getElementById('history-tbody').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-delete-id]');
+        if (!btn) return;
+        pendingDeleteId = btn.dataset.deleteId;
+
+        var targetEntry = state.entries.find(function (item) {
+          return item.id === pendingDeleteId;
+        });
+        var msg = targetEntry
+          ? 'Se eliminará "' + targetEntry.description + '" (' + formatCOP(targetEntry.amount) + ') y se recalcularán los totales.'
+          : 'Esta acción actualizará los totales y no se puede deshacer.';
+        document.getElementById('delete-confirm-text').textContent = msg;
+
+        openDialog('modal-confirm-delete');
+      });
+
+      document.getElementById('btn-confirm-delete').addEventListener('click', function () {
+        if (pendingDeleteId) {
+          state.entries = state.entries.filter(function (item) {
+            return item.id !== pendingDeleteId;
+          });
+          pendingDeleteId = null;
+          saveState(state);
+          render(true);
+        }
+        closeDialog('modal-confirm-delete');
+      });
+
+      // Initial render
+      render(false);
+    })();
+  </script>
+
+
+</body></html>

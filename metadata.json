@@ -1,0 +1,6 @@
+{
+  "name": "Ahorro compartido",
+  "description": "Dashboard de ahorro compartido para Nubia y David con seguimiento de meta financiera, participación individual e historial de aportes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

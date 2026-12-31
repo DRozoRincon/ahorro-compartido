@@ -1,0 +1,258 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Global Hardened Primitives
+    // ------------------------------------------------------------------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function hasVerifiedEmail() {
+      return isVerified()
+        && request.auth.token.email is string
+        && request.auth.token.email.size() > 0
+        && request.auth.token.email.size() <= 254;
+    }
+
+    // Strict allowlist: only Nubia and David's verified Google accounts
+    function isAllowedUser() {
+      return hasVerifiedEmail()
+        && request.auth.token.email.lower() in [
+          'drozorincon@gmail.com',
+          'cnubiaortiz18@gmail.com'
+        ];
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidInvitedList(listVal) {
+      return listVal is list
+        && listVal.size() <= 2
+        && listVal.hasOnly([
+          'drozorincon@gmail.com',
+          'cnubiaortiz18@gmail.com'
+        ]);
+    }
+
+    function isValidMemberList(listVal) {
+      return listVal is list
+        && listVal.size() >= 1
+        && listVal.size() <= 2
+        && listVal[0] is string
+        && listVal[0].size() <= 128;
+    }
+
+    function isValidMotivationVideoUrl(data) {
+      return !('motivationVideoUrl' in data)
+        || (
+          data.motivationVideoUrl is string
+          && data.motivationVideoUrl.size() <= 200
+          && (
+            data.motivationVideoUrl.size() == 0
+            || data.motivationVideoUrl.matches('^https://(www\\.|m\\.)?(youtube\\.com|youtu\\.be|youtube-nocookie\\.com)/.*$')
+          )
+        );
+    }
+
+    function isValidGoalCreate(data) {
+      return data.keys().hasAll([
+          'title',
+          'targetAmount',
+          'ownerId',
+          'memberUids',
+          'invitedEmails',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title',
+          'targetAmount',
+          'motivationVideoUrl',
+          'ownerId',
+          'memberUids',
+          'invitedEmails',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 80
+        && data.targetAmount is number && data.targetAmount > 0 && data.targetAmount <= 1000000000000
+        && isValidMotivationVideoUrl(data)
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.memberUids is list && data.memberUids.size() == 1 && data.memberUids[0] == request.auth.uid
+        && isValidInvitedList(data.invitedEmails)
+        && data.createdAt == request.time
+        && data.updatedAt == request.time;
+    }
+
+    function isValidGoalUpdate(data) {
+      return data.keys().hasAll([
+          'title',
+          'targetAmount',
+          'ownerId',
+          'memberUids',
+          'invitedEmails',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title',
+          'targetAmount',
+          'motivationVideoUrl',
+          'ownerId',
+          'memberUids',
+          'invitedEmails',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 80
+        && data.targetAmount is number && data.targetAmount > 0 && data.targetAmount <= 1000000000000
+        && isValidMotivationVideoUrl(data)
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && isValidId(data.ownerId)
+        && isValidMemberList(data.memberUids)
+        && data.ownerId in data.memberUids
+        && isValidInvitedList(data.invitedEmails)
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidEntry(data) {
+      return data.keys().hasAll([
+          'person',
+          'description',
+          'amount',
+          'createdBy',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'person',
+          'description',
+          'amount',
+          'createdBy',
+          'createdAt'
+        ])
+        && (data.person == 'Nubia' || data.person == 'David')
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 80
+        && data.amount is number && data.amount > 0 && data.amount <= 1000000000000
+        && data.createdBy is string && data.createdBy == request.auth.uid && isValidId(data.createdBy)
+        && data.createdAt == request.time;
+    }
+
+    function isGoalMemberData(goalData) {
+      return isAllowedUser() && request.auth.uid in goalData.memberUids;
+    }
+
+    function isGoalInvitedData(goalData) {
+      return isAllowedUser() && request.auth.token.email.lower() in goalData.invitedEmails;
+    }
+
+    function isGoalMemberById(goalId) {
+      return isAllowedUser()
+        && exists(/databases/$(database)/documents/goals/$(goalId))
+        && request.auth.uid in get(/databases/$(database)/documents/goals/$(goalId)).data.memberUids;
+    }
+
+    function isGoalMemberAfter(goalId) {
+      return isAllowedUser()
+        && existsAfter(/databases/$(database)/documents/goals/$(goalId))
+        && request.auth.uid in getAfter(/databases/$(database)/documents/goals/$(goalId)).data.memberUids;
+    }
+
+    // ------------------------------------------------------------------
+    // Shared Savings Goals (/goals/{goalId})
+    // ------------------------------------------------------------------
+    match /goals/{goalId} {
+      allow get: if isAllowedUser() && isValidId(goalId) && (
+        isGoalMemberData(existing()) || isGoalInvitedData(existing())
+      );
+
+      allow list: if isAllowedUser() && (
+        request.auth.uid in existing().memberUids
+        || request.auth.token.email in existing().invitedEmails
+      );
+
+      allow create: if isAllowedUser() && isValidId(goalId) && isValidGoalCreate(incoming());
+
+      allow update: if isAllowedUser()
+        && isValidId(goalId)
+        && isValidGoalUpdate(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && (
+          // Action 1: Member updates goal target, title, or motivation video URL
+          (
+            isGoalMemberData(existing())
+            && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'targetAmount', 'motivationVideoUrl', 'updatedAt'])
+          )
+          // Action 2: Owner updates invited email list (restricted to allowlist)
+          || (
+            existing().ownerId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['invitedEmails', 'updatedAt'])
+          )
+          // Action 3: Invited verified allowlisted user joins memberUids (can only add self)
+          || (
+            isGoalInvitedData(existing())
+            && !(request.auth.uid in existing().memberUids)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt'])
+            && incoming().memberUids.hasAll(existing().memberUids)
+            && incoming().memberUids.size() == existing().memberUids.size() + 1
+            && request.auth.uid in incoming().memberUids
+          )
+        );
+
+      allow delete: if isAllowedUser()
+        && isValidId(goalId)
+        && existing().ownerId == request.auth.uid;
+
+      // ----------------------------------------------------------------
+      // Entries Subcollection (/goals/{goalId}/entries/{entryId})
+      // ----------------------------------------------------------------
+      match /entries/{entryId} {
+        allow get: if isAllowedUser()
+          && isValidId(goalId)
+          && isValidId(entryId)
+          && isGoalMemberById(goalId);
+
+        allow list: if isAllowedUser()
+          && isValidId(goalId)
+          && isGoalMemberById(goalId);
+
+        allow create: if isAllowedUser()
+          && isValidId(goalId)
+          && isValidId(entryId)
+          && isValidEntry(incoming())
+          && isGoalMemberAfter(goalId);
+
+        allow update: if false;
+
+        allow delete: if isAllowedUser()
+          && isValidId(goalId)
+          && isValidId(entryId)
+          && isGoalMemberById(goalId);
+      }
+    }
+  }
+}

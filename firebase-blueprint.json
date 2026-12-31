@@ -1,0 +1,112 @@
+{
+  "entities": {
+    "Goal": {
+      "title": "Goal",
+      "description": "Meta financiera compartida entre Nubia y David con control de miembros e invitados.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Nombre de la meta financiera.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "targetAmount": {
+          "type": "number",
+          "description": "Monto objetivo en pesos colombianos (COP)."
+        },
+        "motivationVideoUrl": {
+          "type": "string",
+          "description": "URL opcional de un video de YouTube como motivacion para la meta.",
+          "maxLength": 200,
+          "pattern": "^(https://(www\\.|m\\.)?(youtube\\.com|youtu\\.be|youtube-nocookie\\.com)/.*)?$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID de Firebase Auth del creador de la meta.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Lista acotada (max 10) de UIDs con acceso de lectura y escritura a la meta."
+        },
+        "invitedEmails": {
+          "type": "array",
+          "description": "Lista acotada (max 10) de correos verificados en minusculas autorizados a unirse."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de creacion establecida por el servidor (request.time)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de ultima actualizacion establecida por el servidor (request.time)."
+        }
+      },
+      "required": [
+        "title",
+        "targetAmount",
+        "ownerId",
+        "memberUids",
+        "invitedEmails",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavingEntry": {
+      "title": "SavingEntry",
+      "description": "Registro individual de ahorro aportado por Nubia o David dentro de una meta compartida.",
+      "type": "object",
+      "properties": {
+        "person": {
+          "type": "string",
+          "enum": ["Nubia", "David"],
+          "description": "Participante que realiza el aporte."
+        },
+        "description": {
+          "type": "string",
+          "description": "Descripcion breve del aporte.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "amount": {
+          "type": "number",
+          "description": "Monto del ahorro en pesos colombianos (COP), mayor a cero."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "UID de Firebase Auth del usuario que registro el aporte.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de registro establecida por el servidor (request.time)."
+        }
+      },
+      "required": [
+        "person",
+        "description",
+        "amount",
+        "createdBy",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/Goal" },
+      "description": "Metas de ahorro compartidas. Lectura y modificacion restringida a miembros o correos verificados invitados."
+    },
+    "/goals/{goalId}/entries/{entryId}": {
+      "schema": { "$ref": "#/entities/SavingEntry" },
+      "description": "Subcoleccion de aportes individuales de una meta. Acceso protegido por Master Gate sobre /goals/{goalId}."
+    }
+  }
+}
